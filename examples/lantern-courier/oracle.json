@@ -1,0 +1,187 @@
+{
+  "title": "Lantern Courier",
+  "sheet_size": [
+    144,
+    104
+  ],
+  "source_size": [
+    64,
+    58
+  ],
+  "marker_rgba": [
+    73,
+    255,
+    212,
+    255
+  ],
+  "frames": [
+    {
+      "index": 0,
+      "name": "courier-01",
+      "foot": [
+        31,
+        51
+      ],
+      "lantern": [
+        47,
+        37
+      ],
+      "trim": [
+        17,
+        6,
+        34,
+        46
+      ],
+      "duration_ms": 180,
+      "marker_in_atlas": [
+        16,
+        47
+      ],
+      "trim_rgba_sha256": "fb5539c14f06fe96a9ab26b12e2e12078fd4a68e3cebf4f4ac4959b5be1962ba"
+    },
+    {
+      "index": 1,
+      "name": "courier-02",
+      "foot": [
+        31,
+        51
+      ],
+      "lantern": [
+        48,
+        38
+      ],
+      "trim": [
+        16,
+        6,
+        36,
+        46
+      ],
+      "duration_ms": 260,
+      "marker_in_atlas": [
+        65,
+        47
+      ],
+      "trim_rgba_sha256": "db3bfad2b05bba331b7819c70c24b87bb62c596a4f02e19f42647df3dd23f799"
+    },
+    {
+      "index": 2,
+      "name": "courier-03",
+      "foot": [
+        33,
+        51
+      ],
+      "lantern": [
+        48,
+        37
+      ],
+      "trim": [
+        18,
+        5,
+        34,
+        47
+      ],
+      "duration_ms": 120,
+      "marker_in_atlas": [
+        113,
+        48
+      ],
+      "trim_rgba_sha256": "538e9eca86c75f9f75c0857125c03dd2ba40d016a7d39755eae486be0dc21d17"
+    },
+    {
+      "index": 3,
+      "name": "courier-04",
+      "foot": [
+        24,
+        49
+      ],
+      "lantern": [
+        41,
+        33
+      ],
+      "trim": [
+        8,
+        2,
+        37,
+        48
+      ],
+      "duration_ms": 95,
+      "marker_in_atlas": [
+        18,
+        101
+      ],
+      "trim_rgba_sha256": "92bbfaea418e4fc568981c551889adb8f8037a6ec863cf9d65111d790f2a176a"
+    },
+    {
+      "index": 4,
+      "name": "courier-05",
+      "foot": [
+        24,
+        49
+      ],
+      "lantern": [
+        44,
+        34
+      ],
+      "trim": [
+        7,
+        3,
+        41,
+        47
+      ],
+      "duration_ms": 145,
+      "marker_in_atlas": [
+        67,
+        100
+      ],
+      "trim_rgba_sha256": "74fab5100e32063fbd345d8f7605534cde8afe557a1caa7751a201256a52e39f"
+    },
+    {
+      "index": 5,
+      "name": "courier-06",
+      "foot": [
+        26,
+        48
+      ],
+      "lantern": [
+        41,
+        31
+      ],
+      "trim": [
+        10,
+        0,
+        35,
+        49
+      ],
+      "duration_ms": 210,
+      "marker_in_atlas": [
+        114,
+        102
+      ],
+      "trim_rgba_sha256": "dbf06a5acc38bd937cce87e39fd06d11e67693d48a4e83e3ee44ab62de5b7022"
+    }
+  ],
+  "intended_state_sequences": {
+    "idle": [
+      0,
+      1,
+      2
+    ],
+    "depart": [
+      5,
+      4,
+      3
+    ]
+  },
+  "intended_tag_durations_ms": {
+    "idle": [
+      180,
+      260,
+      120
+    ],
+    "depart": [
+      210,
+      145,
+      95
+    ]
+  }
+}

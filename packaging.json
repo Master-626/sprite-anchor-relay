@@ -1,0 +1,47 @@
+{
+  "binary": [
+    ".png",
+    ".mp4",
+    ".zip",
+    ".jpg"
+  ],
+  "kits": [
+    {
+      "file": "sprite-anchor-relay-0.1.0-source.zip",
+      "prefixes": [
+        ""
+      ],
+      "root": "sprite-anchor-relay-0.1.0/"
+    },
+    {
+      "file": "sprite-anchor-relay-0.1.0-workstation.zip",
+      "prefixes": [
+        "anchor_relay/",
+        "studio/",
+        "examples/",
+        "docs/media/cover.png",
+        "docs/media/review.png",
+        "docs/media/native-playback.png",
+        "docs/GUIDE.md"
+      ],
+      "also": [
+        "serve.py",
+        "local_http.py",
+        "relay.py",
+        "requirements.txt",
+        "README.md",
+        "README.zh-CN.md",
+        "LICENSE"
+      ]
+    },
+    {
+      "file": "lantern-courier-0.1.0.zip",
+      "prefixes": [
+        "examples/"
+      ],
+      "also": [
+        "LICENSE"
+      ]
+    }
+  ]
+}
