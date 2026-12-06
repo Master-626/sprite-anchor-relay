@@ -1,5 +1,9 @@
-"""Repackage tagged reviewed bytes using only Python 3.11+; no Git or network needed."""
-import argparse,hashlib,json,tempfile,zipfile
+"""Repackage tagged reviewed bytes using only Python 3.10+; no Git or network needed."""
+import argparse
+import hashlib
+import json
+import tempfile
+import zipfile
 from pathlib import Path,PurePosixPath
 ROOT=Path(__file__).resolve().parents[1]
 def main():

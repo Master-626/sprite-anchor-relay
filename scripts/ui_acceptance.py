@@ -2,7 +2,16 @@
 Requires Pillow, Playwright and Chromium. Recording additionally needs Playwright
 FFmpeg plus ffmpeg (or imageio-ffmpeg); binary observations are not mocked.
 """
-import argparse, hashlib, io, json, os, re, shutil, subprocess, sys, tempfile, zipfile
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import zipfile
 from pathlib import Path
 from contextlib import contextmanager
 from playwright.sync_api import expect, sync_playwright

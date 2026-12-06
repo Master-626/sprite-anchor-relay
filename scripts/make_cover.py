@@ -1,5 +1,7 @@
 """Assemble the cover from the original fixture and real browser capture, not a mockup."""
-import base64, io, json
+import base64
+import io
+import json
 from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright

@@ -19,7 +19,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from anchor_relay.core import analyze, build
+from anchor_relay.core import analyze, build  # noqa: E402 -- source-kit path bootstrap
 
 
 # Runs alongside the fresh project via --script. Not a component of the
