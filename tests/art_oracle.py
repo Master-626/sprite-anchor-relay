@@ -1,6 +1,6 @@
 """Independent fixed-art expectations, without calling the product's parser or layout."""
-from io import BytesIO
-import hashlib,json
+import hashlib
+import json
 from pathlib import Path
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]

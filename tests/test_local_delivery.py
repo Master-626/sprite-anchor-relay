@@ -1,12 +1,15 @@
 """The HTTP adapter preserves bytes and applies the same review as the CLI."""
-import base64,io,json,zipfile
+import base64
+import io
+import zipfile
 from pathlib import Path
 import pytest
 from serve import dispatch
 EX=Path(__file__).resolve().parents[1]/"examples"/"lantern-courier"
 def test_http_review_decision_and_originals():
     j=(EX/"courier.json").read_bytes()+b" \n";p=(EX/"courier.png").read_bytes()
-    enc=lambda b:base64.b64encode(b).decode("ascii")
+    def enc(b):
+        return base64.b64encode(b).decode("ascii")
     body={"sheet_b64":enc(j),"atlas":enc(p)}
     assert dispatch("plan",body)["ready"] is False
     foot=dispatch("plan",dict(body,slice="foot"));assert foot["ready"]
