@@ -6,12 +6,15 @@ import io
 import json
 import re
 import zipfile
+import zlib
 from typing import Any
 
 from PIL import Image
 
 MIB = 1024 * 1024
 MAX_JSON = MIB
+# Generated reviews and handoffs include expanded tags, geometry and escaped names.
+MAX_REVIEW = 4 * MIB
 MAX_PNG = 8 * MIB
 MAX_ARCHIVE = 96 * MIB
 MAX_FRAMES = 256
@@ -278,7 +281,8 @@ def _godot(report):
         i = f["index"]
         resource.append(f'[ext_resource type="Texture2D" path="res://{_frame_path(i)}" id="t{i}"]')
     animations = []
-    quote = lambda s: json.dumps(s, ensure_ascii=False)
+    def quote(s):
+        return json.dumps(s, ensure_ascii=False)
     for tag in tags:
         sequence = [f'{{"duration": {ms}.0, "texture": ExtResource("t{i}")}}'
                     for i,ms in zip(tag["sequence"], tag["durations_ms"])]
@@ -390,12 +394,13 @@ def _unpack(data):
                       and not e.flag_bits & 1, "Unsupported project ZIP encoding")
                 _need((e.external_attr >> 16) & 0o170000 in (0,0o100000),
                       f"Expected regular file in project: {name}")
-                limit = (MAX_JSON if name in ("handoff.json","original/sheet.json") else
+                limit = (MAX_REVIEW if name == "handoff.json" else
+                         MAX_JSON if name == "original/sheet.json" else
                          MAX_PNG if name == "original/sheet.png" else 17*MIB if name.endswith(".png")
                          else 2*MIB)
                 _need(e.file_size <= limit, f"Project member size exceeds limit: {name}")
                 files[name] = z.read(e)
-    except (zipfile.BadZipFile, OSError, EOFError, RuntimeError) as exc:
+    except (zipfile.BadZipFile, OSError, EOFError, RuntimeError, zlib.error) as exc:
         raise ValueError(f"Unreadable project archive: {exc}") from exc
     return files
 
@@ -409,7 +414,7 @@ def restore(project_zip_bytes: bytes) -> bytes:
     files = _unpack(project_zip_bytes)
     _need({"original/sheet.json","original/sheet.png","handoff.json"} <= files.keys(),
           "Project lacks handoff or exact sources")
-    ledger = parse_json(files.pop("handoff.json"))
+    ledger = parse_json(files.pop("handoff.json"), limit=MAX_REVIEW)
     _need(set(ledger) == {"schema","files","review"} and ledger["schema"] == "sprite-anchor-handoff/1",
           "Unknown handoff schema")
     _need(ledger["files"] == {n:_sha(b) for n,b in files.items()}, "Project file hash mismatch")
