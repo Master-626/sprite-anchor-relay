@@ -1,6 +1,5 @@
 """Local interactive review. Source JSON and PNG travel only to a loopback process."""
 from pathlib import Path
-import json
 from local_http import b64,read_b64,serve
 from anchor_relay.core import analyze,build,restore
 def dispatch(action,body):

@@ -1,0 +1,6 @@
+target-version = "py310"
+
+[lint]
+select = ["E4", "E7", "E9", "F"]
+# Retain the existing compact statement layout without unrelated reformatting.
+ignore = ["E701", "E702"]

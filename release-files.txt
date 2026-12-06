@@ -23,7 +23,9 @@ packaging.json
 pytest.ini
 relay.py
 release-files.txt
+requirements-dev.txt
 requirements.txt
+ruff.toml
 scripts/accept_kit.py
 scripts/capture_native.py
 scripts/check_godot.py
@@ -36,6 +38,8 @@ studio/index.html
 studio/studio.css
 studio/studio.js
 tests/art_oracle.py
+tests/test_archive_validation.py
+tests/test_cli.py
 tests/test_courier.py
 tests/test_engine_contract.py
 tests/test_local_delivery.py

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Command-line review, compilation and checked source recovery; never replaces a path."""
+"""Command-line review, compilation, verification and recovery; never replaces a path."""
 import argparse
 import hashlib
 import json
@@ -8,7 +8,16 @@ from pathlib import Path
 import sys
 import tempfile
 
-from anchor_relay.core import MAX_ARCHIVE, MAX_JSON, MAX_PNG, analyze, build, parse_json, restore
+from anchor_relay.core import (
+    MAX_ARCHIVE,
+    MAX_JSON,
+    MAX_PNG,
+    MAX_REVIEW,
+    analyze,
+    build,
+    parse_json,
+    restore,
+)
 
 
 def read(path, cap):
@@ -36,6 +45,7 @@ def main(argv=None):
     subs = parser.add_subparsers(dest="action",required=True)
     for action, helptext in (("review","inspect a source atlas; freeze decisions"),
                              ("build","compile a reviewed Godot project ZIP"),
+                             ("verify","check a project without writing recovered files"),
                              ("restore","verify a project and return the exact input pair")):
         p = subs.add_parser(action,help=helptext)
         if action in ("review","build"):
@@ -48,9 +58,17 @@ def main(argv=None):
             p.add_argument("--review",type=Path,required=True)
         else:
             p.add_argument("--project",type=Path,required=True,help="pristine handoff ZIP")
-        p.add_argument("--out",type=Path,required=True,help="new output file; parent directory must exist")
+        if action != "verify":
+            p.add_argument("--out",type=Path,required=True,help="new output file; parent directory must exist")
     a = parser.parse_args(argv)
     try:
+        if a.action == "verify":
+            project = read(a.project, MAX_ARCHIVE)
+            # Reuse the full recovery validator, including resources and inverse pixels.
+            # Its returned bytes stay in memory; no destination is created.
+            restore(project)
+            print(f"Verified {a.project}  sha256={hashlib.sha256(project).hexdigest()}")
+            return 0
         if a.out.exists() or a.out.is_symlink():
             raise FileExistsError(f"Refusing to overwrite: {a.out}")
         if a.action == "restore":
@@ -62,7 +80,7 @@ def main(argv=None):
                 result = analyze(j,png,a.slice,overrides)
                 payload = (json.dumps(result,indent=2,ensure_ascii=True)+"\n").encode()
             else:
-                payload = build(j,png,parse_json(read(a.review, MAX_JSON)))
+                payload = build(j,png,parse_json(read(a.review, MAX_REVIEW), limit=MAX_REVIEW))
         place(a.out,payload)
         print(f"Wrote {a.out}  sha256={hashlib.sha256(payload).hexdigest()}")
         if a.action == "review":
