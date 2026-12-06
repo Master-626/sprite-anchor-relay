@@ -5,14 +5,20 @@ the user nor written into the deliverable. No externally supplied projects
 or scripts are opened. The verifier observes AnimatedSprite2D before and
 after a native state switch as well as on every pose through both loops.
 """
-import argparse,hashlib,json,os,subprocess,sys,tempfile
-from pathlib import Path,PurePosixPath
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
 from io import BytesIO
 from zipfile import ZipFile
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/"tests"))
-from anchor_relay.core import analyze,build,restore
-from art_oracle import handlayout,fixture
+from anchor_relay.core import analyze,build,restore  # noqa: E402 -- source-kit path bootstrap
+from art_oracle import handlayout,fixture  # noqa: E402 -- source-kit path bootstrap
 
 GD=r'''extends SceneTree
 var spec

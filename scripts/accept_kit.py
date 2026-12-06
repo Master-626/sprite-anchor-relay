@@ -1,9 +1,15 @@
 """Exercise shipped CLI outside the checkout, including inverse and stale decisions."""
-import argparse,hashlib,json,os,subprocess,sys,tempfile,zipfile
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
+import tempfile
+import zipfile
 from pathlib import Path,PurePosixPath
 def main():
     p=argparse.ArgumentParser();p.add_argument("--dist",type=Path,required=True);dist=p.parse_args().dist.resolve()
-    sums={n:k for k,n in (l.split() for l in (dist/"SHA256SUMS.txt").read_text().splitlines())};assert len(sums)==3
+    sums={n:k for k,n in (line.split() for line in (dist/"SHA256SUMS.txt").read_text().splitlines())};assert len(sums)==3
     for n,h in sums.items():assert hashlib.sha256((dist/n).read_bytes()).hexdigest()==h
     with zipfile.ZipFile(dist/"lantern-courier-0.1.0.zip") as z:
         assert set(z.namelist()) == {"LICENSE","examples/README.md","examples/lantern-courier/courier.json","examples/lantern-courier/courier.png","examples/lantern-courier/oracle.json"}

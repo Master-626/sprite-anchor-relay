@@ -2,7 +2,11 @@
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote,urlsplit
-import argparse,base64,binascii,json,mimetypes,re,sys
+import argparse
+import base64
+import binascii
+import json
+import re
 MAX_BODY=24*1024*1024
 def read_b64(text,limit=12*1024*1024):
     if not isinstance(text,str) or len(text)>((limit+2)//3)*4:raise ValueError("Missing or oversized file")
